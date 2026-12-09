@@ -25321,7 +25321,7 @@
         "protection": {
           "title": "Proteção",
           "keepIgnoredFiles": "Manter espaços de trabalho com arquivos ignorados",
-          "keepIgnoredFilesDescription": "Esta proteção se aplica aos seus espaços de trabalho e exclui os espaços de trabalho de bots. Arquivos como .env e configurações locais não podem ser recuperados. node_modules e saídas de build não contam.",
+          "keepIgnoredFilesDescription": "Esta proteção se aplica aos seus espaços de trabalho e não se aplica aos espaços de trabalho de bots. Arquivos como .env e configurações locais não podem ser recuperados. node_modules e saídas de build não contam.",
           "alwaysKeptLabel": "Sempre mantidos",
           "alwaysKeptList": "Espaços de trabalho fixados, agentes ou terminais em execução, alterações não salvas no editor, alterações não commitadas, commits não enviados."
         },
