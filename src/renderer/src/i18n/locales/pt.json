@@ -24530,7 +24530,7 @@
         "pendingNextTurn": "Mudará para {{agent}} na sua próxima mensagem",
         "queuedMessageSwitchesTo": "A mensagem na fila muda o agente para {{agent}}",
         "thisServer": "este servidor",
-        "updateHostToSwitch": "Atualize o Orca em {{host}} para trocar para {{agent}}",
+        "updateHostToSwitch": "Atualize o Orca para trocar para {{agent}}. Local: {{host}}",
         "hostOff": "Ainda não é possível trocar de agente em {{host}}",
         "serverOff": "Ainda não é possível trocar de agente neste servidor",
         "hostUnreachable": "Não foi possível conectar a {{host}}, então não é possível trocar de agente agora"
