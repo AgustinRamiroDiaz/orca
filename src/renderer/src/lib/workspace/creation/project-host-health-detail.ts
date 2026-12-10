@@ -1,13 +1,7 @@
-import type {
-  ExecutionHostHealth,
-  ExecutionHostVmState
-} from '../../../../../shared/execution-host/execution-host-health'
+import type { ExecutionHostHealth } from '../../../../../shared/execution-host/execution-host-health'
 
 /** Why a host cannot take a project setup right now, from its health; null when health allows it. */
-export function getHostHealthUnavailableDetail(
-  health: ExecutionHostHealth,
-  vmState?: ExecutionHostVmState
-): string | null {
+export function getHostHealthUnavailableDetail(health: ExecutionHostHealth): string | null {
   switch (health) {
     case 'connecting':
       return 'Connecting to host'
@@ -18,10 +12,7 @@ export function getHostHealthUnavailableDetail(
     case 'provisioning':
       return 'VM is still provisioning'
     case 'suspended':
-      // Without a VM, only a WSL host its paired machine stopped idle is suspended.
-      return vmState
-        ? 'Resume this VM to set up projects'
-        : 'This WSL host is asleep. Wake it to set up projects.'
+      return 'Resume this VM to set up projects'
     case 'waking':
       return 'VM is waking'
     case 'available':
