@@ -169,7 +169,7 @@ async function computeRequest(
     }
   }
   const startedAt = performance.now()
-  const { result, work } = await runScanReportingProgress({
+  const { result, work, pages } = await runScanReportingProgress({
     options: request.options,
     signal,
     onProgress: (nextWork) => send({ type: 'progress', id: request.id, work: nextWork }),
@@ -177,7 +177,8 @@ async function computeRequest(
   })
   return {
     operation: 'scan',
-    value: { result, durationMs: performance.now() - startedAt, work }
+    value: { result, durationMs: performance.now() - startedAt, work },
+    ...(pages ? { pages } : {})
   }
 }
 
