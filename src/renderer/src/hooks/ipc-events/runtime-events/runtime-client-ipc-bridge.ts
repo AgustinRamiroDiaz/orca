@@ -241,7 +241,7 @@ export function registerRuntimeClientIpcBridge(
       const sshGeneration = getEnvironmentSshStateGeneration(environmentId)
       const runtimeGeneration = getRuntimeEnvironmentConnectionGeneration(environmentId)
       const runtimeRevision = getRuntimeEnvironmentRevision(environmentId)
-      const open = () =>
+      const open = (onReady: () => void) =>
         subscribeRuntimeClientEvents(
           environmentId,
           (event) => {
@@ -269,7 +269,7 @@ export function registerRuntimeClientIpcBridge(
               sync: () => runtimeClientEventsSync.sync([environmentId])
             })
           },
-          { hostsBrowserPages: hostsBrowserPagesFor(environmentId), onClose }
+          { hostsBrowserPages: hostsBrowserPagesFor(environmentId), onClose, onReady }
         )
       return followRelayedStream(environmentId, open)
     },
