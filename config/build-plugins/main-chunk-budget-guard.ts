@@ -128,7 +128,10 @@ const SESSION_SCANNER_CLOSURE_BUDGETS: Readonly<
   'github-cache-writer-worker-entry': 1024 * 1024,
   'parcel-watcher-process-entry': 1024 * 1024,
   'wsl-transcript-fs-process-entry': 1024 * 1024,
-  'stt-worker': 1024 * 1024
+  // Statically reaches the node-worker-daemon chunk, which carries the WSL guest shell scripts
+  // (the `exit` wrapper grew ~0.8 KB for trap and stopped-job handling); keeping that chunk out of
+  // this worker's closure is the real lever, tracked as a separate follow-up.
+  'stt-worker': 1028 * 1024
 }
 
 const ZOD_ISOLATED_CLOSURE_BUDGETS: Readonly<
